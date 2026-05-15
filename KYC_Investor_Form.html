@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KYC — Investor Identification Form / Ficha de Identificação de Interveniente</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap');
+
+  :root {
+    --ink: #1a1a1a;
+    --muted: #6b6b6b;
+    --line: #d0ccc7;
+    --bg: #faf9f7;
+    --white: #ffffff;
+    --gold: #b8974a;
+    --gold-light: #f0e8d5;
+    --red: #8b2c2c;
+    --locked-bg: #f5f4f1;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  /* ── PRINT STYLES ── */
+  @media print {
+    .no-print { display: none !important; }
+    body { background: white; font-size: 11px; }
+    .page-wrapper { max-width: 100%; padding: 0; }
+    .form-card { box-shadow: none; border: none; padding: 20px; }
+    .field-row input, .field-row select, .field-row textarea { border: none; border-bottom: 1px solid #999; background: transparent !important; }
+    .section { break-inside: avoid; }
+    .header-bar { background: white !important; border-bottom: 2px solid #1a1a1a; }
+    .header-bar h1, .header-bar .subtitle { color: #1a1a1a !important; }
+    .lang-badge { display: none !important; }
+    .sig-block { break-inside: avoid; }
+    .annex { break-before: page; }
+  }
+
+  .page-wrapper {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 32px 20px 60px;
+  }
+
+  /* ── HEADER ── */
+  .header-bar {
+    background: var(--ink);
+    color: white;
+    padding: 28px 36px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 28px;
+    position: relative;
+  }
+
+  .logo-block {
+    width: 52px;
+    height: 52px;
+    background: var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .logo-block svg { width: 34px; height: 34px; }
+
+  .header-text h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+    font-size: 20px;
+    letter-spacing: 0.02em;
+    line-height: 1.2;
+  }
+  .header-text .subtitle {
+    font-size: 11px;
+    color: #aaa;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  .lang-badge {
+    margin-left: auto;
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .lang-badge button {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.3);
+    color: rgba(255,255,255,0.6);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    padding: 4px 10px;
+    cursor: pointer;
+    letter-spacing: 0.06em;
+    transition: all 0.2s;
+  }
+  .lang-badge button.active, .lang-badge button:hover {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: white;
+  }
+
+  /* ── STATUS BAR ── */
+  .status-bar {
+    background: var(--gold-light);
+    border: 1px solid var(--gold);
+    border-left: 4px solid var(--gold);
+    padding: 10px 16px;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    color: #5a4010;
+  }
+  .status-bar.locked {
+    background: #edf2ea;
+    border-color: #5a8a3c;
+    border-left-color: #5a8a3c;
+    color: #2d5018;
+  }
+  .status-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+  .status-bar.locked .status-dot { background: #5a8a3c; }
+
+  /* ── FORM CARD ── */
+  .form-card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    padding: 36px;
+    margin-bottom: 20px;
+  }
+
+  /* ── RESIDENT TOGGLE ── */
+  .resident-toggle {
+    display: flex;
+    gap: 0;
+    margin-bottom: 28px;
+    border: 1px solid var(--line);
+    width: fit-content;
+  }
+  .resident-toggle label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 20px;
+    cursor: pointer;
+    font-size: 12px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--muted);
+    transition: all 0.2s;
+    border-right: 1px solid var(--line);
+  }
+  .resident-toggle label:last-child { border-right: none; }
+  .resident-toggle input[type=radio] { display: none; }
+  .resident-toggle label:has(input:checked) {
+    background: var(--ink);
+    color: white;
+  }
+
+  /* ── SECTION ── */
+  .section {
+    margin-bottom: 32px;
+  }
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--line);
+  }
+  .section-letter {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+    flex-shrink: 0;
+  }
+  .section-title {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+  .section-title .pt { color: var(--muted); font-weight: 400; font-size: 10px; display: block; }
+
+  /* ── FIELDS ── */
+  .field-grid {
+    display: grid;
+    gap: 16px;
+  }
+  .field-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+  .field-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+
+  .field-row {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .field-row.full { grid-column: 1 / -1; }
+
+  .field-label {
+    font-size: 10px;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 500;
+  }
+  .field-label .pt { color: #aaa; font-weight: 400; font-style: italic; text-transform: none; letter-spacing: 0; }
+
+  .field-row input,
+  .field-row select,
+  .field-row textarea {
+    border: none;
+    border-bottom: 1px solid var(--line);
+    background: transparent;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    color: var(--ink);
+    padding: 6px 0;
+    outline: none;
+    transition: border-color 0.2s;
+    width: 100%;
+  }
+  .field-row input:focus,
+  .field-row select:focus,
+  .field-row textarea:focus {
+    border-bottom-color: var(--gold);
+  }
+  .field-row textarea { resize: vertical; min-height: 52px; }
+  .field-row select { appearance: none; cursor: pointer; }
+
+  /* locked state */
+  body.locked .field-row input,
+  body.locked .field-row select,
+  body.locked .field-row textarea {
+    background: var(--locked-bg);
+    color: var(--ink);
+    pointer-events: none;
+    border-bottom-color: #ddd;
+  }
+  body.locked .resident-toggle label { pointer-events: none; }
+
+  /* ── PEP SECTION ── */
+  .pep-item {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 10px 16px;
+    align-items: start;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--bg);
+  }
+  .pep-label {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--ink);
+    padding-top: 6px;
+    white-space: nowrap;
+  }
+  .pep-label .pt { color: var(--muted); font-weight: 400; font-size: 10px; font-style: italic; display: block; }
+
+  /* ── TRANSACTION SECTION ── */
+  .tx-item { margin-bottom: 20px; }
+  .tx-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+  .tx-label .pt { color: var(--muted); font-weight: 400; font-size: 10px; text-transform: none; letter-spacing: 0; font-style: italic; display: block; }
+  .checkbox-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .checkbox-pill {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border: 1px solid var(--line);
+    cursor: pointer;
+    font-size: 12px;
+    transition: all 0.15s;
+    user-select: none;
+  }
+  .checkbox-pill input { display: none; }
+  .checkbox-pill:has(input:checked) {
+    background: var(--ink);
+    color: white;
+    border-color: var(--ink);
+  }
+  body.locked .checkbox-pill { pointer-events: none; }
+
+  .other-specify {
+    margin-top: 8px;
+    display: none;
+  }
+  .other-specify.visible { display: block; }
+
+  /* ── SIGNATURE BLOCK ── */
+  .sig-block {
+    border-top: 1px solid var(--line);
+    margin-top: 32px;
+    padding-top: 24px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+  .sig-area {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .sig-area label { font-size: 10px; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); }
+  .sig-area input[type=date] {
+    border: none;
+    border-bottom: 1px solid var(--line);
+    background: transparent;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    padding: 4px 0;
+    outline: none;
+    width: 100%;
+  }
+  .sig-line {
+    margin-top: 40px;
+    border-bottom: 1px solid var(--ink);
+    height: 1px;
+  }
+  .sig-caption { font-size: 10px; color: var(--muted); margin-top: 6px; }
+
+  /* ── ENTITY BLOCK ── */
+  .entity-block {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    padding: 20px 24px;
+    margin-top: 24px;
+  }
+  .entity-block h4 {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    color: var(--muted);
+  }
+
+  /* ── DECLARATION ── */
+  .declaration {
+    font-size: 11.5px;
+    line-height: 1.7;
+    color: var(--muted);
+    border-left: 3px solid var(--gold-light);
+    padding-left: 16px;
+    margin: 24px 0;
+    font-style: italic;
+  }
+
+  /* ── ANNEXES ── */
+  .annex {
+    background: var(--white);
+    border: 1px solid var(--line);
+    padding: 28px 36px;
+    margin-bottom: 20px;
+  }
+  .annex-header {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+  .annex-sub {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+  .annex ul {
+    list-style: none;
+    padding: 0;
+  }
+  .annex ul li {
+    padding: 8px 0 8px 20px;
+    border-bottom: 1px solid var(--bg);
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--muted);
+    position: relative;
+  }
+  .annex ul li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+  }
+  .annex ul li strong { color: var(--ink); }
+
+  .def-item {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--bg);
+  }
+  .def-item:last-child { border-bottom: none; }
+  .def-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+  .def-title { font-weight: 500; font-size: 12px; margin-bottom: 4px; }
+  .def-body { font-size: 11.5px; color: var(--muted); line-height: 1.7; }
+  .def-list { padding-left: 16px; margin-top: 6px; }
+  .def-list li { margin-bottom: 3px; }
+
+  /* ── ACTION BUTTONS ── */
+  .action-bar {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 10px 22px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-weight: 500;
+  }
+  .btn-primary { background: var(--ink); color: white; }
+  .btn-primary:hover { background: #333; }
+  .btn-gold { background: var(--gold); color: white; }
+  .btn-gold:hover { background: #a07a30; }
+  .btn-outline {
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--line);
+  }
+  .btn-outline:hover { border-color: var(--ink); }
+  .btn-danger { background: var(--red); color: white; }
+  .btn-danger:hover { background: #6d1f1f; }
+
+  /* locked overlay message */
+  .locked-notice {
+    display: none;
+    background: #edf2ea;
+    border: 1px solid #5a8a3c;
+    padding: 12px 20px;
+    font-size: 12px;
+    color: #2d5018;
+    margin-bottom: 20px;
+    align-items: center;
+    gap: 10px;
+  }
+  body.locked .locked-notice { display: flex; }
+
+
+  input.invalid, select.invalid {
+    border-bottom-color: var(--red) !important;
+    background: #fff5f5 !important;
+  }
+
+  @media (max-width: 600px) {
+    .field-grid.cols-2, .field-grid.cols-3 { grid-template-columns: 1fr; }
+    .sig-block { grid-template-columns: 1fr; gap: 24px; }
+    .form-card { padding: 20px; }
+    .header-bar { flex-direction: column; align-items: flex-start; gap: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-wrapper">
+
+  <!-- HEADER -->
+  <div class="header-bar">
+    <div class="logo-block">
+      <!-- IMPIC-style icon -->
+      <svg viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="3" y="3" width="28" height="28" fill="none" stroke="white" stroke-width="1.5"/>
+        <rect x="8" y="12" width="18" height="2" fill="white"/>
+        <rect x="8" y="17" width="12" height="2" fill="white"/>
+        <rect x="8" y="22" width="15" height="2" fill="white"/>
+        <circle cx="24" cy="10" r="4" fill="white"/>
+      </svg>
+    </div>
+    <div class="header-text">
+      <h1>KYC — Investor Identification Form<br><span style="font-style:italic;font-weight:300">Ficha de Identificação de Interveniente</span></h1>
+      <div class="subtitle">Lei n.º 83/2017 (LBCFT) · Regulamento n.º 603/2021 · Pessoa Singular</div>
+    </div>
+    <div class="lang-badge no-print">
+      <button class="active" onclick="setLang('both')" id="lang-both">EN + PT</button>
+      <button onclick="setLang('en')" id="lang-en">EN only</button>
+      <button onclick="setLang('pt')" id="lang-pt">PT only</button>
+    </div>
+  </div>
+
+  <!-- STATUS BAR -->
+  <div class="status-bar no-print" id="statusBar">
+    <div class="status-dot"></div>
+    <span id="statusText">Form is open for editing — fill in all required fields, then lock and submit.</span>
+  </div>
+
+  <div class="locked-notice no-print" id="lockedNotice">
+    ✔ &nbsp;Form is locked. Click Print / PDF to save, or unlock for corrections.
+  </div>
+
+  <!-- ACTION BUTTONS -->
+  <div class="action-bar no-print">
+    <button class="btn btn-outline" onclick="clearForm()">Clear / Limpar</button>
+    <button class="btn btn-danger" id="btnUnlock" onclick="unlockForm()" style="display:none">🔓 Unlock / Desbloquear</button>
+    <button class="btn btn-gold" id="btnLock" onclick="lockForm()">🔒 Lock &amp; Review / Bloquear</button>
+    <button class="btn btn-primary" onclick="window.print()">⬜ Print / PDF / Imprimir</button>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       MAIN FORM
+  ═══════════════════════════════════════════ -->
+  <div class="form-card">
+
+    <!-- Resident toggle -->
+    <div class="resident-toggle">
+      <label><input type="radio" name="resident" value="resident" checked> <span class="en">Resident</span> <span class="pt"> / Residente</span></label>
+      <label><input type="radio" name="resident" value="non-resident"> <span class="en">Non-Resident</span><span class="pt"> / Não Residente</span></label>
+    </div>
+
+    <!-- ─ A. IDENTIFICATION ─ -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-letter">A</div>
+        <div class="section-title">
+          <span class="en">Complete Identification</span>
+          <span class="pt" style="display:inline"> / </span>
+          <span class="pt">Identificação Completa</span>
+        </div>
+      </div>
+
+      <div class="field-grid" style="grid-template-columns:1fr;">
+        <div class="field-row">
+          <div class="field-label"><span class="en">Full name</span><span class="pt"> / Nome completo</span></div>
+          <input type="text" name="full_name" placeholder=" ">
+        </div>
+      </div>
+
+      <div class="field-grid cols-2" style="margin-top:14px">
+        <div class="field-row">
+          <div class="field-label"><span class="en">Date of birth</span><span class="pt"> / Data de nascimento</span></div>
+          <input type="text" name="dob" placeholder="DD/MM/YYYY" pattern="\d{2}/\d{2}/\d{4}" maxlength="10" oninput="fmtDate(this)">
+        </div>
+        <div class="field-row">
+          <div class="field-label"><span class="en">Place of birth</span><span class="pt"> / Local de nascimento</span></div>
+          <input type="text" name="birth_place">
+        </div>
+        <div class="field-row">
+          <div class="field-label"><span class="en">Nationality (if dual, state both)</span><span class="pt"> / Nacionalidade</span></div>
+          <input type="text" name="nationality">
+        </div>
+        <div class="field-row">
+          <div class="field-label"><span class="en">Country of origin</span><span class="pt"> / Naturalidade</span></div>
+          <input type="text" name="origin">
+        </div>
+        <div class="field-row full">
+          <div class="field-label"><span class="en">Residential address</span><span class="pt"> / Morada de residência</span></div>
+          <input type="text" name="address">
+        </div>
+        <div class="field-row full">
+          <div class="field-label"><span class="en">Tax domicile address (if different)</span><span class="pt"> / Morada de domicílio fiscal (se diferente)</span></div>
+          <input type="text" name="tax_address">
+        </div>
+      </div>
+
+      <div style="margin-top:18px; padding: 14px; background:var(--bg); border:1px solid var(--line);">
+        <div style="font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted);margin-bottom:12px;">
+          <span class="en">Identification document</span><span class="pt"> / Documento de identificação</span>
+        </div>
+        <div class="field-grid cols-3">
+          <div class="field-row">
+            <div class="field-label"><span class="en">Type</span><span class="pt"> / Tipo</span></div>
+            <select name="id_type">
+              <option value="">— select —</option>
+              <option>Citizen Card / Cartão do Cidadão</option>
+              <option>Passport / Passaporte</option>
+              <option>Residence Permit / Autorização de Residência</option>
+              <option>Other / Outro</option>
+            </select>
+          </div>
+          <div class="field-row">
+            <div class="field-label"><span class="en">Number</span><span class="pt"> / Número</span></div>
+            <input type="text" name="id_number">
+          </div>
+          <div class="field-row">
+            <div class="field-label"><span class="en">Valid until</span><span class="pt"> / Válido até</span></div>
+            <input type="text" name="id_valid" placeholder="DD/MM/YYYY" pattern="\d{2}/\d{2}/\d{4}" maxlength="10" oninput="fmtDate(this)">
+          </div>
+          <div class="field-row">
+            <div class="field-label"><span class="en">Issued on</span><span class="pt"> / Emitido em</span></div>
+            <input type="text" name="id_issued_date" placeholder="DD/MM/YYYY" pattern="\d{2}/\d{2}/\d{4}" maxlength="10" oninput="fmtDate(this)">
+          </div>
+          <div class="field-row" style="grid-column:span 2">
+            <div class="field-label"><span class="en">Issued by</span><span class="pt"> / Emitido por</span></div>
+            <input type="text" name="id_issued_by">
+          </div>
+        </div>
+      </div>
+
+      <div class="field-grid cols-2" style="margin-top:14px">
+        <div class="field-row">
+          <div class="field-label"><span class="en">Tax identification number (NIF)</span><span class="pt"> / Número de Identificação Fiscal</span></div>
+          <input type="text" name="nif">
+        </div>
+        <div class="field-row">
+          <div class="field-label"><span class="en">Email / Phone</span><span class="pt"> / Email / Telefone</span></div>
+          <input type="text" name="contacts">
+        </div>
+        <div class="field-row">
+          <div class="field-label"><span class="en">Occupation (if applicable)</span><span class="pt"> / Profissão</span></div>
+          <input type="text" name="profession">
+        </div>
+        <div class="field-row">
+          <div class="field-label"><span class="en">Employer (if applicable)</span><span class="pt"> / Entidade Patronal</span></div>
+          <input type="text" name="employer">
+        </div>
+      </div>
+    </div>
+
+    <!-- ─ B. LEGAL REPRESENTATION ─ -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-letter">B</div>
+        <div class="section-title">
+          <span class="en">Legal Representation</span><span class="pt"> / Representação Legal</span>
+          <span class="pt" style="font-style:italic;font-weight:300;font-size:10px;display:block;">Complete only if represented by an attorney or proxy / Preencher apenas se representado</span>
+        </div>
+      </div>
+
+      <div class="field-grid" style="grid-template-columns:1fr;margin-bottom:14px">
+        <div class="field-row">
+          <div class="field-label"><span class="en">Representative's full name</span><span class="pt"> / Nome do representante</span></div>
+          <input type="text" name="rep_name">
+        </div>
+      </div>
+      <div class="field-grid cols-2">
+        <div class="field-row">
+          <div class="field-label"><span class="en">Nationality</span><span class="pt"> / Nacionalidade</span></div>
+          <input type="text" name="rep_nationality">
+        </div>
+        <div class="field-row">
+          <div class="field-label"><span class="en">Country of origin</span><span class="pt"> / Naturalidade</span></div>
+          <input type="text" name="rep_origin">
+        </div>
+        <div class="field-row full">
+          <div class="field-label"><span class="en">Residential address</span><span class="pt"> / Morada de residência</span></div>
+          <input type="text" name="rep_address">
+        </div>
+        <div class="field-row full">
+          <div class="field-label"><span class="en">Tax domicile (if different)</span><span class="pt"> / Domicílio fiscal</span></div>
+          <input type="text" name="rep_tax_address">
+        </div>
+      </div>
+
+      <div style="margin-top:14px; padding: 14px; background:var(--bg); border:1px solid var(--line);">
+        <div style="font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted);margin-bottom:12px;">
+          <span class="en">Representative's ID document</span><span class="pt"> / Documento do representante</span>
+        </div>
+        <div class="field-grid cols-3">
+          <div class="field-row">
+            <div class="field-label"><span class="en">Type</span><span class="pt"> / Tipo</span></div>
+            <select name="rep_id_type">
+              <option value="">— select —</option>
+              <option>Citizen Card / Cartão do Cidadão</option>
+              <option>Passport / Passaporte</option>
+              <option>Residence Permit / Autorização de Residência</option>
+              <option>Other / Outro</option>
+            </select>
+          </div>
+          <div class="field-row">
+            <div class="field-label"><span class="en">Number</span><span class="pt"> / Número</span></div>
+            <input type="text" name="rep_id_number">
+          </div>
+          <div class="field-row">
+            <div class="field-label"><span class="en">Valid until</span><span class="pt"> / Válido até</span></div>
+            <input type="text" name="rep_id_valid" placeholder="DD/MM/YYYY" pattern="\d{2}/\d{2}/\d{4}" maxlength="10" oninput="fmtDate(this)">
+          </div>
+          <div class="field-row">
+            <div class="field-label"><span class="en">Issued on</span><span class="pt"> / Emitido em</span></div>
+            <input type="text" name="rep_id_issued_date" placeholder="DD/MM/YYYY" pattern="\d{2}/\d{2}/\d{4}" maxlength="10" oninput="fmtDate(this)">
+          </div>
+          <div class="field-row" style="grid-column:span 2">
+            <div class="field-label"><span class="en">Issued by</span><span class="pt"> / Emitido por</span></div>
+            <input type="text" name="rep_id_issued_by">
+          </div>
+        </div>
+      </div>
+
+      <div class="field-grid cols-2" style="margin-top:14px">
+        <div class="field-row">
+          <div class="field-label"><span class="en">NIF</span><span class="pt"> / NIF</span></div>
+          <input type="text" name="rep_nif">
+        </div>
+        <div class="field-row">
+          <div class="field-label"><span class="en">Email / Phone</span><span class="pt"> / Contactos</span></div>
+          <input type="text" name="rep_contacts">
+        </div>
+      </div>
+    </div>
+
+    <!-- ─ C. PEP STATUS ─ -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-letter">C</div>
+        <div class="section-title">
+          <span class="en">Politically Exposed Person (PEP) Status</span><span class="pt"> / Qualidade de Pessoa Interveniente</span>
+          <span class="pt" style="font-style:italic;font-weight:300;font-size:10px;display:block;">Art. 2.º/1/(w)(cc)(dd)(gg), 19.º e 39.º da LBCFT</span>
+        </div>
+      </div>
+
+      <div class="pep-item">
+        <div class="pep-label">
+          <span class="en">Politically Exposed Person</span>
+          <span class="pt">Pessoa Politicamente Exposta</span>
+          <span class="pt" style="font-size:10px;color:var(--muted);font-style:italic;display:block">(positions held / cargos que ocupa/ocupou)</span>
+        </div>
+        <div class="field-row">
+          <input type="text" name="pep_position" placeholder="Position(s) held / Cargo(s) —  leave blank if N/A">
+        </div>
+      </div>
+
+      <div class="pep-item">
+        <div class="pep-label">
+          <span class="en">Close Family Member of PEP</span>
+          <span class="pt">Membro Próximo da Família</span>
+          <span class="pt" style="font-size:10px;color:var(--muted);font-style:italic;display:block">(name & relationship / nome e parentesco)</span>
+        </div>
+        <div class="field-row">
+          <input type="text" name="pep_family" placeholder="Name / relationship — leave blank if N/A">
+        </div>
+      </div>
+
+      <div class="pep-item">
+        <div class="pep-label">
+          <span class="en">Closely Associated Person</span>
+          <span class="pt">Pessoa Estreitamente Associada</span>
+        </div>
+        <div class="field-row">
+          <input type="text" name="pep_associated" placeholder="Details — leave blank if N/A">
+        </div>
+      </div>
+
+      <div class="pep-item" style="border-bottom:none">
+        <div class="pep-label">
+          <span class="en">Other Political / Public Position</span>
+          <span class="pt">Titular de Outro Cargo Político ou Público</span>
+        </div>
+        <div class="field-row">
+          <input type="text" name="pep_other" placeholder="Position — leave blank if N/A">
+        </div>
+      </div>
+    </div>
+
+    <!-- ─ D. TRANSACTION INFORMATION ─ -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-letter">D</div>
+        <div class="section-title">
+          <span class="en">Transaction Information</span><span class="pt"> / Informações Relevantes da Transação</span>
+        </div>
+      </div>
+
+      <!-- Origin of funds -->
+      <div class="tx-item">
+        <div class="tx-label">
+          <span class="en">Origin of funds</span><span class="pt"> / Origem dos fundos</span>
+          <span class="pt">Proveniência dos fundos para a aquisição</span>
+        </div>
+        <div style="margin-bottom:8px;font-size:11px;color:var(--muted)">
+          <span class="en">Source:</span><span class="pt"> Origem:</span>
+        </div>
+        <div class="checkbox-group" style="margin-bottom:10px">
+          <label class="checkbox-pill"><input type="checkbox" name="origin_own"> <span class="en">Own funds</span><span class="pt"> / Fundos próprios</span></label>
+          <label class="checkbox-pill"><input type="checkbox" name="origin_finance"> <span class="en">Financing</span><span class="pt"> / Financiamento</span></label>
+          <label class="checkbox-pill"><input type="checkbox" name="origin_mixed"> <span class="en">Mixed</span><span class="pt"> / Misto</span></label>
+        </div>
+        <div style="margin-bottom:8px;font-size:11px;color:var(--muted)">
+          <span class="en">Provenance:</span><span class="pt"> Proveniência:</span>
+        </div>
+        <div class="checkbox-group">
+          <label class="checkbox-pill"><input type="checkbox" name="prov_bank"> <span class="en">Bank deposit</span><span class="pt"> / Depósito bancário</span></label>
+          <label class="checkbox-pill"><input type="checkbox" name="prov_cert"> <span class="en">Savings / Treasury certificates</span><span class="pt"> / Certificados aforro ou tesouro</span></label>
+          <label class="checkbox-pill"><input type="checkbox" name="prov_asset"> <span class="en">Asset sale</span><span class="pt"> / Venda de ativo</span></label>
+          <label class="checkbox-pill" id="prov_other_pill"><input type="checkbox" name="prov_other" onchange="toggleOther('prov_other_spec',this)"> <span class="en">Other</span><span class="pt"> / Outro</span></label>
+        </div>
+        <div class="other-specify" id="prov_other_spec">
+          <div class="field-row">
+            <div class="field-label"><span class="en">Specify other provenance</span><span class="pt"> / Especificar</span></div>
+            <input type="text" name="prov_other_text">
+          </div>
+        </div>
+      </div>
+
+      <!-- Purpose -->
+      <div class="tx-item">
+        <div class="tx-label">
+          <span class="en">Purpose of acquisition</span><span class="pt"> / Finalidade da aquisição</span>
+        </div>
+        <div class="checkbox-group">
+          <label class="checkbox-pill"><input type="checkbox" name="purpose_home"> <span class="en">Primary residence</span><span class="pt"> / Habitação</span></label>
+          <label class="checkbox-pill"><input type="checkbox" name="purpose_rent"> <span class="en">Rental</span><span class="pt"> / Arrendamento</span></label>
+          <label class="checkbox-pill"><input type="checkbox" name="purpose_invest"> <span class="en">Investment</span><span class="pt"> / Investimento</span></label>
+          <label class="checkbox-pill"><input type="checkbox" name="purpose_other" onchange="toggleOther('purpose_other_spec',this)"> <span class="en">Other</span><span class="pt"> / Outro</span></label>
+        </div>
+        <div class="other-specify" id="purpose_other_spec">
+          <div class="field-row">
+            <div class="field-label"><span class="en">Specify purpose</span><span class="pt"> / Especificar</span></div>
+            <input type="text" name="purpose_other_text">
+          </div>
+        </div>
+      </div>
+
+      <!-- Payment methods -->
+      <div class="tx-item">
+        <div class="tx-label">
+          <span class="en">Payment method(s)</span><span class="pt"> / Meios de pagamento</span>
+        </div>
+        <div class="checkbox-group">
+          <label class="checkbox-pill"><input type="checkbox" name="pay_check"> <span class="en">Bank cheque</span><span class="pt"> / Cheque bancário</span></label>
+          <label class="checkbox-pill"><input type="checkbox" name="pay_cash"> <span class="en">Cash</span><span class="pt"> / Numerário</span></label>
+          <label class="checkbox-pill"><input type="checkbox" name="pay_transfer"> <span class="en">Bank transfer</span><span class="pt"> / Transferência</span></label>
+          <label class="checkbox-pill"><input type="checkbox" name="pay_asset"> <span class="en">Asset</span><span class="pt"> / Ativo</span></label>
+          <label class="checkbox-pill"><input type="checkbox" name="pay_other" onchange="toggleOther('pay_other_spec',this)"> <span class="en">Other</span><span class="pt"> / Outro</span></label>
+        </div>
+        <div class="other-specify" id="pay_other_spec">
+          <div class="field-row">
+            <div class="field-label"><span class="en">Specify payment method</span><span class="pt"> / Especificar</span></div>
+            <input type="text" name="pay_other_text">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DECLARATION -->
+    <div class="declaration">
+      I declare that the information provided in this questionnaire is accurate and true, and I authorise its verification by the obliged entity, or the request for additional information deemed necessary to ensure compliance with legal duties in the context of applicable anti-money laundering and counter-terrorism financing legislation.
+      <br><br>
+      <span class="pt" style="color:#aaa;font-size:11px;">Declaro que a informação contante neste questionário é correta e verdadeira e autorizo a sua comprovação pela entidade ou ao pedido de elementos complementares que julguem necessárias a fim de assegurar o cumprimento dos deveres a que está legalmente vinculada no âmbito da legislação e regulamentação aplicável em matéria de combate ao branqueamento de capitais e financiamento do terrorismo.</span>
+    </div>
+
+    <!-- SIGNATURE BLOCK -->
+    <div class="sig-block">
+      <div class="sig-area">
+        <label><span class="en">Date / </span>Data</label>
+        <input type="text" name="sig_date" placeholder="DD/MM/YYYY" pattern="\d{2}/\d{2}/\d{4}" maxlength="10" oninput="fmtDate(this)">
+        <div style="margin-top:16px;">
+          <div style="font-size:10px;letter-spacing:0.07em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;">
+            <span class="en">Signature / </span>Assinatura
+          </div>
+          <div style="position:relative;border:1px solid var(--line);background:#fdfcfa;">
+            <canvas id="sigCanvas" width="340" height="130" style="display:block;cursor:crosshair;touch-action:none;width:100%;"></canvas>
+            <button type="button" class="no-print" onclick="clearSig()" style="position:absolute;top:6px;right:6px;font-size:10px;background:transparent;border:1px solid var(--line);padding:2px 8px;cursor:pointer;font-family:'DM Sans',sans-serif;color:var(--muted);">Clear</button>
+          </div>
+          <div class="sig-caption" style="margin-top:6px;"><span class="en">Client signature (and legal representative, if applicable)</span><br><span class="pt">Assinatura do cliente (e representante legal, quando aplicável)</span></div>
+        </div>
+      </div>
+      <div class="sig-area">
+        <div class="entity-block" style="margin-top:0">
+          <h4><span class="en">Obliged entity</span><span class="pt"> / Entidade obrigada</span></h4>
+          <div class="field-row" style="margin-bottom:10px">
+            <div class="field-label"><span class="en">Company name</span><span class="pt"> / Denominação social</span></div>
+            <input type="text" name="entity_name" value="">
+          </div>
+          <div class="field-row">
+            <div class="field-label"><span class="en">AMI licence (if applicable)</span><span class="pt"> / Licença AMI</span></div>
+            <input type="text" name="entity_ami">
+          </div>
+          <div class="sig-line" style="margin-top:30px"></div>
+          <div class="sig-caption"><span class="en">Signature of entity representative (upon receipt)</span><br><span class="pt">Assinatura do representante da entidade (após receção)</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /form-card -->
+
+  <!-- BOTTOM ACTION BUTTONS -->
+  <div class="action-bar no-print" style="margin-top:20px;">
+    <button class="btn btn-danger" id="btnUnlockBottom" onclick="unlockForm()" style="display:none">🔓 Unlock / Desbloquear</button>
+    <button class="btn btn-gold" id="btnLockBottom" onclick="lockForm()">🔒 Lock &amp; Review / Bloquear</button>
+    <button class="btn btn-primary" onclick="window.print()">⬜ Print / PDF / Imprimir</button>
+  </div>
+
+
+
+
+  <!-- ═══════════════════════════════════════════
+       ANNEX I — DOCUMENTS REQUIRED
+  ═══════════════════════════════════════════ -->
+  <div class="annex">
+    <div class="annex-header">Annex I / Anexo I</div>
+    <div class="annex-sub">Documents required / Documentos a apresentar</div>
+    <ul>
+      <li><strong>Photo ID:</strong> Valid photo identification — citizen card, EU ID, passport, residence permit or equivalent public document. <em>/ Documento de identificação válido com fotografia (cartão do cidadão, passaporte, autorização de residência ou equivalente).</em></li>
+      <li><strong>Proof of occupation:</strong> Professional card, payslip or employer's declaration. <em>/ Cartão de ordem profissional, recibo de vencimento ou declaração da entidade patronal.</em></li>
+      <li><strong>Proof of residence:</strong> Recent utility bill (water, electricity, telecom, bank). <em>/ Fatura de serviço público ou bancário (água, luz, telecomunicações, banco).</em></li>
+      <li><strong>Power of attorney:</strong> If represented by a lawyer or solicitor, provide a duly signed power of attorney. <em>/ Procuração devidamente assinada pelo Mandante, quando representado por Advogado/Solicitador.</em></li>
+      <li><strong>Data currency:</strong> All data must be current even if previously collected. <em>/ Os dados devem estar atualizados independentemente de recolha anterior.</em></li>
+      <li><strong>Retention:</strong> Copies and electronic data must be retained for <strong>7 years</strong> from the date of identification. <em>/ Conservação por período de sete anos a contar do momento da identificação.</em></li>
+    </ul>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       ANNEX II — DEFINITIONS
+  ═══════════════════════════════════════════ -->
+  <div class="annex">
+    <div class="annex-header">Annex II / Anexo II</div>
+    <div class="annex-sub">Definitions / Definições</div>
+
+    <div class="def-item">
+      <div class="def-number">I.</div>
+      <div class="def-title">Beneficial Owners / Beneficiários Efetivos</div>
+      <div class="def-body">The natural person(s) who ultimately own or control the client, or on whose behalf a transaction is carried out, in accordance with Art. 30 of Law 83/2017. <em>/ A pessoa ou pessoas singulares que, em última instância, detêm a propriedade ou o controlo do cliente, de acordo com o artigo 30.º da Lei n.º 83/2017.</em></div>
+    </div>
+
+    <div class="def-item">
+      <div class="def-number">II.</div>
+      <div class="def-title">Politically Exposed Person (PEP) / Pessoa Politicamente Exposta</div>
+      <div class="def-body">Natural persons who hold or have held (within the last 12 months) prominent public functions in any country or jurisdiction, including: heads of state or government, ministers, MPs, members of supreme courts or constitutional courts, representatives of autonomous regions, central bank board members, directors of international organisations, senior military officers, mayors with executive functions, and equivalent positions. <em>/ Pessoas singulares que desempenham ou desempenharam nos últimos 12 meses funções públicas proeminentes de nível superior em qualquer país ou jurisdição.</em></div>
+    </div>
+
+    <div class="def-item">
+      <div class="def-number">III.</div>
+      <div class="def-title">Close Family Members / Membros Próximos da Família</div>
+      <div class="def-body">Spouse or civil partner of a PEP; relatives and in-laws up to 2nd degree (direct or collateral line); civil partners of such relatives; persons occupying similar positions under other legal systems.</div>
+    </div>
+
+    <div class="def-item">
+      <div class="def-number">IV.</div>
+      <div class="def-title">Closely Associated Persons / Pessoas Estreitamente Associadas</div>
+      <div class="def-body">Any natural person known to be a co-owner of a legal entity or trust with a PEP; any person holding share capital or voting rights in an entity whose ultimate beneficial owner is a PEP; any person known to have a business, commercial, or professional relationship with a PEP.</div>
+    </div>
+
+    <div class="def-item" style="border:none">
+      <div class="def-number">V.</div>
+      <div class="def-title">Holders of Other Political or Public Positions / Titular de Outros Cargos Políticos ou Públicos</div>
+      <div class="def-body">Natural persons (not qualifying as PEPs) who currently hold or have held in the last 12 months in Portugal: President of the Republic, President of the Assembly of the Republic, Prime Minister, MPs, government ministers, regional representatives, MEPs, executive local government members, political party executive members, candidates for President, State Council members, senior public managers, directors of public institutes or administrative entities, senior civil servants of municipalities (1st and 2nd grade), cabinet chiefs, and government representatives in public asset transactions. <em>(Arts. 2.º e 3.º da Lei n.º 52/2019, de 31 de julho)</em></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- VALIDATION MODAL -->
+<div id="validationModal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.55);z-index:9999;align-items:center;justify-content:center;" onclick="if(event.target===this)closeValidation()">
+  <div style="background:white;max-width:480px;width:90%;padding:32px;position:relative;">
+    <div style="font-family:'Cormorant Garamond',serif;font-size:20px;color:#8b2c2c;margin-bottom:4px;">Cannot lock form</div>
+    <div style="font-size:11px;color:#888;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:16px;">Please complete the following / Por favor complete o seguinte</div>
+    <ul id="validationList" style="list-style:none;padding:0;margin:0 0 20px;font-size:12.5px;color:#444;"></ul>
+    <button class="btn btn-primary" onclick="closeValidation()" style="width:100%">OK — Continue editing / Continuar</button>
+  </div>
+</div>
+</div><!-- /page-wrapper -->
+
+<script>
+  // ── Date formatter (DD/MM/YYYY) ──
+  function fmtDate(el) {
+    let v = el.value.replace(/\D/g, '');
+    if (v.length >= 3 && v.length < 5) v = v.slice(0,2) + '/' + v.slice(2);
+    else if (v.length >= 5) v = v.slice(0,2) + '/' + v.slice(2,4) + '/' + v.slice(4,8);
+    el.value = v;
+  }
+
+  // ── Language toggle ──
+  function setLang(mode) {
+    document.querySelectorAll('.en').forEach(el => {
+      el.style.display = (mode === 'pt') ? 'none' : '';
+    });
+    document.querySelectorAll('.pt').forEach(el => {
+      el.style.display = (mode === 'en') ? 'none' : '';
+    });
+    ['lang-both','lang-en','lang-pt'].forEach(id => {
+      document.getElementById(id).classList.remove('active');
+    });
+    document.getElementById('lang-' + mode).classList.add('active');
+  }
+
+  // ── Other specify toggle ──
+  function toggleOther(specId, checkbox) {
+    const el = document.getElementById(specId);
+    if (checkbox.checked) {
+      el.classList.add('visible');
+    } else {
+      el.classList.remove('visible');
+    }
+  }
+
+  // ── Validation error modal ──
+  function showValidationError(fields) {
+    const list = fields.map(f => '<li style="padding:4px 0;border-bottom:1px solid #f0ece6;">' + f + '</li>').join('');
+    document.getElementById('validationList').innerHTML = list;
+    document.getElementById('validationModal').style.display = 'flex';
+  }
+  function closeValidation() {
+    document.getElementById('validationModal').style.display = 'none';
+  }
+
+  // ── Lock form ──
+  function lockForm() {
+    // ── Validation ──
+    const errors = [];
+
+    // Section A required fields
+    const reqA = [
+      ['full_name',   'Full name / Nome completo'],
+      ['dob',         'Date of birth / Data de nascimento'],
+      ['nationality', 'Nationality / Nacionalidade'],
+      ['address',     'Residential address / Morada de residência'],
+      ['id_type',     'ID document type / Tipo de documento'],
+      ['id_number',   'ID number / Número do documento'],
+      ['id_valid',    'ID valid until / Válido até'],
+      ['nif',         'NIF'],
+      ['contacts',    'Email / Phone / Contactos'],
+    ];
+    reqA.forEach(([name, label]) => {
+      const el = document.querySelector('[name="' + name + '"]');
+      if (!el || !el.value.trim()) errors.push(label);
+    });
+
+    // Section D — at least one checkbox in each group
+    const originChecked = ['origin_own','origin_finance','origin_mixed'].some(n => document.querySelector('[name="'+n+'"]')?.checked);
+    if (!originChecked) errors.push('Origin of funds / Origem dos fundos');
+
+    const purposeChecked = ['purpose_home','purpose_rent','purpose_invest','purpose_other'].some(n => document.querySelector('[name="'+n+'"]')?.checked);
+    if (!purposeChecked) errors.push('Purpose of acquisition / Finalidade da aquisição');
+
+    const payChecked = ['pay_check','pay_cash','pay_transfer','pay_asset','pay_other'].some(n => document.querySelector('[name="'+n+'"]')?.checked);
+    if (!payChecked) errors.push('Payment method / Meio de pagamento');
+
+    // Signature
+    if (!window.sigHasContent || !window.sigHasContent()) errors.push('Client signature / Assinatura do cliente');
+
+    // Signature date
+    const sigDate = document.querySelector('[name="sig_date"]');
+    if (!sigDate || !sigDate.value.trim()) errors.push('Signature date / Data de assinatura');
+
+    if (errors.length > 0) {
+      showValidationError(errors);
+      return;
+    }
+
+    document.body.classList.add('locked');
+    document.getElementById('statusBar').classList.add('locked');
+    document.getElementById('statusText').textContent = 'Form is locked — ready to print or save as PDF.';
+    document.getElementById('btnLock').style.display = 'none';
+    document.getElementById('btnUnlock').style.display = '';
+    document.getElementById('btnLockBottom').style.display = 'none';
+    document.getElementById('btnUnlockBottom').style.display = '';
+    document.querySelectorAll('input, select, textarea').forEach(el => el.setAttribute('readonly', true));
+    document.getElementById('sigCanvas').style.pointerEvents = 'none';
+    document.getElementById('sigCanvas').style.cursor = 'default';
+    document.querySelectorAll('select').forEach(el => el.setAttribute('disabled', true));
+  }
+
+  // ── Unlock form ──
+  function unlockForm() {
+    document.body.classList.remove('locked');
+    document.getElementById('statusBar').classList.remove('locked');
+    document.getElementById('statusText').textContent = 'Form is open for editing — fill in all required fields, then lock and submit.';
+    document.getElementById('btnLock').style.display = '';
+    document.getElementById('btnUnlock').style.display = 'none';
+    document.getElementById('btnLockBottom').style.display = '';
+    document.getElementById('btnUnlockBottom').style.display = 'none';
+    document.querySelectorAll('input, select, textarea').forEach(el => el.removeAttribute('readonly'));
+    document.getElementById('sigCanvas').style.pointerEvents = '';
+    document.getElementById('sigCanvas').style.cursor = 'crosshair';
+    document.querySelectorAll('select').forEach(el => el.removeAttribute('disabled'));
+  }
+
+  // ── Clear form ──
+  function clearForm() {
+    if (!confirm('Clear all form data? / Limpar todos os dados?')) return;
+    unlockForm();
+    document.querySelectorAll('input[type=text], input[type=date]').forEach(el => el.value = '');
+    document.querySelectorAll('select').forEach(el => el.selectedIndex = 0);
+    document.querySelectorAll('textarea').forEach(el => el.value = '');
+    document.querySelectorAll('input[type=checkbox], input[type=radio]').forEach(el => {
+      el.checked = el.name === 'resident' && el.value === 'resident';
+    });
+    document.querySelectorAll('.other-specify').forEach(el => el.classList.remove('visible'));
+    document.querySelector('input[name=entity_name]').value = 'Aresta Vitalicia, Lda.';
+  }
+
+  // ── Signature pad ──
+  (function() {
+    let canvas, ctx, drawing = false, hasSig = false;
+    function init() {
+      canvas = document.getElementById('sigCanvas');
+      if (!canvas) return;
+      ctx = canvas.getContext('2d');
+      ctx.strokeStyle = '#1a1a1a';
+      ctx.lineWidth = 1.8;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      function pos(e) {
+        const r = canvas.getBoundingClientRect();
+        const scaleX = canvas.width / r.width;
+        const scaleY = canvas.height / r.height;
+        const src = e.touches ? e.touches[0] : e;
+        return { x: (src.clientX - r.left) * scaleX, y: (src.clientY - r.top) * scaleY };
+      }
+      function start(e) { e.preventDefault(); drawing = true; const p = pos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); }
+      function move(e) { e.preventDefault(); if (!drawing) return; hasSig = true; const p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); ctx.beginPath(); ctx.moveTo(p.x, p.y); }
+      function stop(e) { drawing = false; ctx.beginPath(); }
+
+      canvas.addEventListener('mousedown', start);
+      canvas.addEventListener('mousemove', move);
+      canvas.addEventListener('mouseup', stop);
+      canvas.addEventListener('mouseleave', stop);
+      canvas.addEventListener('touchstart', start, { passive: false });
+      canvas.addEventListener('touchmove', move, { passive: false });
+      canvas.addEventListener('touchend', stop);
+    }
+    window.clearSig = function() { if (ctx) { ctx.clearRect(0, 0, canvas.width, canvas.height); hasSig = false; } };
+    window.sigHasContent = function() { return hasSig; };
+    document.addEventListener('DOMContentLoaded', init);
+  })();
+</script>
+
+</body>
+</html>
